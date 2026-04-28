@@ -1,6 +1,6 @@
 # PlutoSky
 
-<img width="1440" height="1115" alt="Hd78876ae339845b99f68b054bb80d0f7E" src="https://github.com/user-attachments/assets/d0cb3ec8-2a0f-49cd-ae7f-7f02f6e9d43a" />
+<img width="540" height="400" alt="Hd78876ae339845b99f68b054bb80d0f7E" src="https://github.com/user-attachments/assets/d0cb3ec8-2a0f-49cd-ae7f-7f02f6e9d43a" />
 
 Following [this conversation](https://github.com/F5OEO/tezuka_fw/issues/200), the setup of the PlutoSky 7020 board from AliExpress is quite simple.
 
