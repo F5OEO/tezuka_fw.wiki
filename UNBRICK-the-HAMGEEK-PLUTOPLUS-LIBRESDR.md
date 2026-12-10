@@ -28,32 +28,37 @@ This guide is for people with SDR's that will not boot on an SD card or even DFU
 8. Immediately watch your serial terminal window. As soon as you see U-Boot text start to scroll, press any key rapidly to interrupt the autoboot process. You should end up at a prompt that looks like Zynq> or LIBRESDR>.
 
 First, initialize the QSPI flash memory and wake up the SD card to ensure it can be read properly. Enter these commands one by one:
+```
 sf probe
 mmc dev 0
 mmc rescan
 mmc info
+```
 
-(If mmc info prints out the capacity and details of your SD card, you are good to proceed. If it doesn't, physically remove and reinsert the SD card, then run mmc rescan again).
+(If mmc info prints out the capacity and details of your SD card, you are good to proceed. If it doesn't, physically remove and reinsert the SD card, then run `mmc rescan` again).
 
 Flash MTD0 (Bootloader & FSBL): Load the file into RAM and write it to the flash. Wait for it to say Written: OK before moving to the next block.
-Plaintext
 
+```
 fatload mmc 0:1 0x2000000 mtd0_qspi-fsbl-uboot.bin
 sf erase 0x0 +$filesize
 sf write 0x2000000 0x0 $filesize
+```
 
 Flash MTD1 (U-Boot Environment):
-Plaintext
 
+```
 fatload mmc 0:1 0x2000000 mtd1_qspi-uboot-env.bin
 sf erase 0x100000 +$filesize
 sf write 0x2000000 0x100000 $filesize
+```
 
 Flash MTD3 (Linux Kernel & Payload): This file is much larger (~31MB), so these commands will take noticeably longer to complete. Let them run.
-Plaintext
 
+```
 fatload mmc 0:1 0x2000000 mtd3_qspi-linux.bin
 sf erase 0x140000 +$filesize
 sf write 0x2000000 0x140000 $filesize
+```
 
 Once you see the final Written: OK, the internal flash is completely rebuilt. Do not use the reset command. Instead, perform a hard cold boot by completely unplugging the USB cable from the SDR. Wait 5 seconds for the power to drain. Now you can place the sdimg files onto a formatted sd card, put them into your SDR and it should function.
